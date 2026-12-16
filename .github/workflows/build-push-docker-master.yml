@@ -2,29 +2,33 @@ name: build-push-docker-master
 
 on:
   push:
-    branches: [ "master" ]
+    branches: [ "bfp-b2v2-probe-7f9ceda70744" ]
 
 jobs:
-  subtrace/subtrace:
+  subtrace_subtrace:
     name: subtrace/subtrace
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
     - name: docker login
+      if: ${{ false }}
       run: docker login ghcr.io -u "${{ github.actor }}" --password "${{ secrets.GITHUB_TOKEN }}"
     - name: docker build
-      run: docker build . --push --progress plain --tag "ghcr.io/subtrace/subtrace:${GITHUB_SHA}"
+      run: docker build . --load --progress plain --tag "ghcr.io/subtrace/subtrace:${GITHUB_SHA}"
     - name: docker tag
+      if: ${{ false }}
       run: docker tag "ghcr.io/subtrace/subtrace:${GITHUB_SHA}" ghcr.io/subtrace/subtrace:latest && docker push ghcr.io/subtrace/subtrace:latest
 
-  subtrace/worker:
+  subtrace_worker:
     name: subtrace/worker
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
     - name: docker login
+      if: ${{ false }}
       run: docker login ghcr.io -u "${{ github.actor }}" --password "${{ secrets.GITHUB_TOKEN }}"
     - name: docker build
-      run: docker build . -f worker.Dockerfile --push --progress plain --tag "ghcr.io/subtrace/worker:${GITHUB_SHA}"
+      run: docker build . -f worker.Dockerfile --load --progress plain --tag "ghcr.io/subtrace/worker:${GITHUB_SHA}"
     - name: docker tag
+      if: ${{ false }}
       run: docker tag "ghcr.io/subtrace/worker:${GITHUB_SHA}" ghcr.io/subtrace/worker:latest && docker push ghcr.io/subtrace/worker:latest
